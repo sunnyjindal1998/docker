@@ -1,0 +1,18 @@
+services:
+  api:
+    image: docker-api:latest
+    deploy:
+      replicas: 3
+
+  cache:
+    image: redis:7-alpine
+    deploy:
+      replicas: 1
+
+  database:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=library_pass
+    deploy:
+      replicas: 1
